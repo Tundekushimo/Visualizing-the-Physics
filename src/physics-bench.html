@@ -153,7 +153,7 @@ footer p{margin:0 0 6px}
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="var(--ink)"/><path d="M6 20 C10 6, 14 6, 18 20 S26 34, 30 20 S34 10, 35 14" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
       <div>
         <h1>Visualizing the Physics</h1>
-        <p>Simulate and see the physics of Physics I and II, and the physics inside everyday technology.</p>
+        <p id="tagline">Simulate and see the physics of Physics I and II, and the physics inside everyday technology.</p>
       </div>
     </div>
     <div class="course" role="group" aria-label="Course">
@@ -235,7 +235,7 @@ footer p{margin:0 0 6px}
 <script>
 "use strict";
 /* ---- SITE SETTINGS: edit these two lines when you publish an update ---- */
-const APP_VERSION='Version 0.6 · prototype · December 2026';
+const APP_VERSION='Version 0.7 · prototype · December 2026';
 const FEEDBACK_URL='https://forms.gle/9TLxRvC43iRU1DPz7';   // paste a Microsoft Forms / Qualtrics link here; the feedback button stays hidden while this is empty
 /* ------------------------------------------------------------------------ */
 const D2R=Math.PI/180, TAU=2*Math.PI;
@@ -2521,10 +2521,19 @@ ro.observe($('#screen'));ro.observe(plotCv.parentElement);
 const UNITS={I:[['Ch 1–2 · Motion in a line',['motion1d']],['Ch 3–4 · Vectors & 2D motion',['vectors','projectile']],['Ch 5–8 · Forces',['atwood','incline','circular']],['Ch 9–11 · Energy & momentum',['work','collisions']],['Ch 12 · Rotation',['rolling']],['Ch 13–14 · Gravity & fluids',['orbits','buoyancy']],['Ch 15–17 · Oscillations & waves',['pendulum','spring','waves','superpose']],['Ch 18–19 · Heat & thermodynamics',['gas','thermo']]],
   R:[['Physics I in real life',['crash','braking','coaster']],['Physics II in real life',['detector','defib','breaker','eyes']]],
   II:[['Ch 22 · Charges & forces',['coulomb','conductors','charging']],['Ch 23 · Electric field',['efield','distributions','motion']],['Ch 24 · Gauss’s law',['gauss']],['Ch 25–26 · Potential & capacitors',['energy','plates','capacitor']],['Ch 27–28 · Current & circuits',['ohm','dccircuit','rc']],['Ch 29 · Magnetic field',['bwire','bfield']],['Ch 30 · Induction',['faraday']],['Ch 31–32 · EM waves & AC',['emwave','ac']],['Ch 33–35 · Wave & ray optics',['slits','refraction','mirrors','lens']],['Modern physics',['relativity']]]};
+/* One-course view: ?course=1 or ?course=2 (set by #physics-1 / #physics-2 links) hides the other course. No course = everything. */
+let FOCUS=null;
+const unitsFor=c=>c==='R'&&FOCUS?UNITS.R.filter(u=>u[0].startsWith('Physics '+FOCUS+' ')):UNITS[c];
+const inView=id=>!!byId[id]&&(!FOCUS||byId[id].course===FOCUS||(byId[id].course==='R'&&unitsFor('R').some(u=>u[1].includes(id))));
+const courseStart=c=>{const l=store.get('vpb-last-'+c,null);return inView(l)&&byId[l].course===c?l:unitsFor(c)[0][1][0];};
+function setFocus(c){FOCUS=c;$('#courseI').hidden=c==='II';$('#courseII').hidden=c==='I';
+  const name=c?'Physics '+c:'Physics I and II';
+  $('#tagline').textContent='Simulate and see the physics of '+name+', and the physics inside everyday technology.';
+  document.title=c?name+' · Visualizing the Physics':'Visualizing the Physics';}
 function renderNav(){const course=lab.course;document.querySelectorAll('.course button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.course===course));
-  $('#labNav').innerHTML=UNITS[course].map(([u,ids])=>`<div class="navgroup"><span class="kicker">${u}</span><div class="chips">${ids.filter(id=>byId[id]).map(id=>{const l=byId[id];return `<button type="button" class="chip" data-lab="${l.id}" aria-current="${l.id===lab.id}">${l.title}<small>${l.topic}</small></button>`;}).join('')}</div></div>`).join('');
+  $('#labNav').innerHTML=unitsFor(course).map(([u,ids])=>`<div class="navgroup"><span class="kicker">${u}</span><div class="chips">${ids.filter(id=>byId[id]).map(id=>{const l=byId[id];return `<button type="button" class="chip" data-lab="${l.id}" aria-current="${l.id===lab.id}">${l.title}<small>${l.topic}</small></button>`;}).join('')}</div></div>`).join('');
   $('#labNav').querySelectorAll('.chip').forEach(b=>b.onclick=()=>selectLab(b.dataset.lab));}
-document.querySelectorAll('.course button').forEach(b=>b.onclick=()=>{const c=b.dataset.course;if(lab.course===c)return;const last=store.get('vpb-last-'+c,null);selectLab(last&&byId[last]?last:UNITS[c][0][1][0]);});
+document.querySelectorAll('.course button').forEach(b=>b.onclick=()=>{const c=b.dataset.course;if(lab.course!==c)selectLab(courseStart(c));});
 
 function selectLab(id){lab=byId[id];if(!PS[id]){PS[id]={};lab.params.forEach(p=>PS[id][p.id]=p.val);}P=PS[id];
   lab.reset(P);running=false;finished=false;
@@ -2535,7 +2544,7 @@ function selectLab(id){lab=byId[id];if(!PS[id]){PS[id]={};lab.params.forEach(p=>
   const ac=$('#actions');ac.innerHTML='';ac.hidden=!lab.actions;
   (lab.actions||[]).forEach(([aid,l])=>{const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=l;b.onclick=()=>{const m=lab.action(aid,P);if(m)setMsg(m,'');renderReadouts();};ac.appendChild(b);});
   setMsg('');renderNav();buildParams();renderReadouts();renderTransport();renderGuide();renderData();
-  store.set('vpb-last',id);store.set('vpb-last-'+lab.course,id);try{history.replaceState(null,'','#'+id);}catch(e){}}
+  store.set('vpb-last',id);store.set('vpb-last-'+lab.course,id);try{history.replaceState(null,'',location.pathname+(FOCUS?'?course='+FOCUS.length:'')+'#'+id);}catch(e){}}
 
 function buildParams(){const box=$('#params');box.innerHTML='';
   lab.params.forEach(p=>{if(p.show&&!p.show(P))return;const lbl=typeof p.label==='function'?p.label(P):p.label,unit=typeof p.unit==='function'?p.unit(P):(p.unit||'');
@@ -2635,12 +2644,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;gt+=dt;readC
 readColors();
 $('#appVer').textContent=APP_VERSION;
 if(FEEDBACK_URL){const fb=$('#fbLink');fb.href=FEEDBACK_URL;fb.hidden=false;}
-/* links ending in #physics-1, #physics-2 or #real-world open that course at the last lab used there */
-const courseStart=c=>{const l=store.get('vpb-last-'+c,null);return l&&byId[l]&&byId[l].course===c?l:UNITS[c][0][1][0];};
+/* links ending in #physics-1 or #physics-2 open that course alone; #real-world opens the everyday labs */
 const HASH_COURSE={'physics-1':'I','physics-2':'II','real-world':'R'};
-const hashId=()=>{const h=(location.hash||'').slice(1);return HASH_COURSE[h]?courseStart(HASH_COURSE[h]):h;};
-addEventListener('hashchange',()=>{const id=hashId();if(byId[id]&&id!==lab.id)selectLab(id);});
-const startId=hashId();
-selectLab(byId[startId]?startId:(byId[store.get('vpb-last','')]?store.get('vpb-last',''):'projectile'));
+function openFromLink(){const h=location.hash.slice(1),c=HASH_COURSE[h],q=new URLSearchParams(location.search).get('course');
+  setFocus(c==='I'||c==='II'?c:({1:'I',2:'II'})[q]||null);
+  const last=store.get('vpb-last','');
+  selectLab(c?courseStart(c):inView(h)?h:FOCUS?courseStart(FOCUS):inView(last)?last:'projectile');}
+addEventListener('hashchange',openFromLink);
+openFromLink();
 requestAnimationFrame(frame);
 </script>
