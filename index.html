@@ -46,6 +46,8 @@ body{
 }
 .wrap{max-width:1300px; margin:0 auto}
 .top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; padding-block:22px 14px}
+.homelink{margin:0; padding-top:12px; font-size:14px}
+.homelink a{color:var(--ink)}
 .brand{display:flex; align-items:center; gap:12px}
 .brand svg{flex:none}
 h1{font-family:var(--display); font-stretch:78%; font-weight:800; font-size:30px; line-height:1; letter-spacing:-.01em; margin:0; text-wrap:balance}
@@ -159,6 +161,7 @@ footer p{margin:0 0 6px}
 </head>
 <body>
 <div class="wrap">
+  <p class="homelink"><a href="https://kusheduconsults.github.io/">← Kush_Educonsult home</a></p>
   <header class="top">
     <div class="brand">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="var(--ink)"/><path d="M6 20 C10 6, 14 6, 18 20 S26 34, 30 20 S34 10, 35 14" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
@@ -246,7 +249,7 @@ footer p{margin:0 0 6px}
 <script>
 "use strict";
 /* ---- SITE SETTINGS: edit these two lines when you publish an update ---- */
-const APP_VERSION='Version 0.5 · prototype · November 2026';
+const APP_VERSION='Version 0.6 · prototype · December 2026';
 const FEEDBACK_URL='https://forms.gle/9TLxRvC43iRU1DPz7';   // paste a Microsoft Forms / Qualtrics link here; the feedback button stays hidden while this is empty
 /* ------------------------------------------------------------------------ */
 const D2R=Math.PI/180, TAU=2*Math.PI;
@@ -2646,7 +2649,12 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;gt+=dt;readC
 readColors();
 $('#appVer').textContent=APP_VERSION;
 if(FEEDBACK_URL){const fb=$('#fbLink');fb.href=FEEDBACK_URL;fb.hidden=false;}
-const startId=(location.hash||'').slice(1);
+/* links ending in #physics-1, #physics-2 or #real-world open that course at the last lab used there */
+const courseStart=c=>{const l=store.get('vpb-last-'+c,null);return l&&byId[l]&&byId[l].course===c?l:UNITS[c][0][1][0];};
+const HASH_COURSE={'physics-1':'I','physics-2':'II','real-world':'R'};
+const hashId=()=>{const h=(location.hash||'').slice(1);return HASH_COURSE[h]?courseStart(HASH_COURSE[h]):h;};
+addEventListener('hashchange',()=>{const id=hashId();if(byId[id]&&id!==lab.id)selectLab(id);});
+const startId=hashId();
 selectLab(byId[startId]?startId:(byId[store.get('vpb-last','')]?store.get('vpb-last',''):'projectile'));
 requestAnimationFrame(frame);
 </script>
