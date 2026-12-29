@@ -20,4 +20,8 @@ $head = @'
 $split = $src.IndexOf('<div class="wrap">')
 $out = $head + $src.Substring(0, $split) + "`n</head>`n<body>`n" + $src.Substring($split) + "`n</body>`n</html>`n"
 [System.IO.File]::WriteAllText("$here\index.html", $out, (New-Object System.Text.UTF8Encoding $false))
+# copies people download for offline use: both courses, Physics I only, Physics II only
+$enc = New-Object System.Text.UTF8Encoding $false
+[System.IO.File]::WriteAllText("$here\kush-physics-simulations.html", $out, $enc)
+foreach ($c in 1, 2) { [System.IO.File]::WriteAllText("$here\kush-physics-$c-simulations.html", $out.Replace('<html lang="en">', "<html lang=`"en`" data-course=`"$c`">"), $enc) }
 Write-Output "Built index.html ($([math]::Round($out.Length/1KB)) KB)"

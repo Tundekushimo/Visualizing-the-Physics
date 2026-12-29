@@ -133,6 +133,24 @@ footer{color:var(--muted); font-size:12.5px; margin-top:20px}
 footer p{margin:0 0 6px}
 .fb-row{display:flex; flex-wrap:wrap; align-items:center; gap:12px}
 #fbLink{text-decoration:none}
+.about{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.2fr); gap:24px; margin-top:18px; padding-top:22px; border-top:1px solid var(--rule); font-size:14px}
+@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.about h2{font:700 17px var(--display); color:var(--ink); margin:0 0 8px}
+.about p{margin:0 0 10px}
+.about a:not(.btn){color:var(--ink)}
+.about a.btn{display:inline-block; text-decoration:none}
+.ft-brand{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+.ft-brand h2{margin:0}
+.ft-brand img{border-radius:10px; flex:none}
+.ft-contact>div{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:7px 0; border-bottom:1px solid var(--rule)}
+.ft-contact .k{flex:0 0 100%; font-size:12px}
+.ft-contact .v{color:var(--ink); font-weight:600; overflow-wrap:anywhere}
+.ft-picks{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px}
+.ft-picks label{flex:1 1 130px}
+.about label{display:block; font-size:12.5px}
+.about select,.about textarea{display:block; width:100%; margin-top:4px; font:14px var(--body); background:var(--panel); color:var(--ink); border:1px solid var(--rule); border-radius:6px; padding:8px}
+.about textarea{min-height:84px; resize:vertical; margin-bottom:10px}
+.ft-msg{min-height:1.5em; margin-top:8px!important; color:var(--ink)}
 
 @media (max-width:980px){
   .bench{grid-template-columns:minmax(0,1fr); grid-template-areas:"stage" "rack" "data" "guide"}
@@ -229,13 +247,42 @@ footer p{margin:0 0 6px}
   <footer>
     <p class="fb-row"><span id="appVer"></span><a id="fbLink" class="btn small" target="_blank" rel="noopener" hidden>Send feedback on this lab</a></p>
     <p>Simulations use ideal models (no air resistance unless noted, thin lenses, point charges). Data stays in this browser. Copy CSV pastes straight into Excel, Google Sheets, or Desmos.</p>
+    <div class="about">
+      <div>
+        <div class="ft-brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABwCAMAAADxPgR5AAAAwFBMVEUMGCyDjpuojCrVsCPQ1dnKtlVUc5BSX3ALFyluob20qFcuW4gSKkYQIzoMHC/9/f0WMVA3V3AMGy76tgNDaYQlOlAsSmQBG0guRVsPIzpCY3r+wwA9YXuiqrOuiBiMdCJYVC9KSTMtNzl1ZijUpAzHmhB0qcW5kRXo6uxQeZRmWyyts7w9QTWUeB7R1dlXgpxnl7K0vMRJWmw8ZYaPmaQADE2Zoq1diqR8ss1mdIX/0AC8wsnirQmBbCMRJ0La3eEVHTB7AAAAQHRSTlP//////////6D////+/v7////I////////yP///////////////////////////////////////////////8n/XcoMOgAAB7dJREFUeNrdmody2zgQhpV6DUCAUABhilEvluMWO4nT8/5vdQuQIheFTXJu5oKJx5Ss4NO/BbsAOfrz9Snj7Az+9R8/zn6MXrOjBmV04CDFOBaI0MOwpwGP0Pn/Ag7nnQSkx4wTFf53QPufj8EOBVLKpdZKFENpLQkdBB0EpFILkcEoefYaXmhOeyKHJD7RIrezS06q/w9ylX1byR7MASsNlcLOSmjkb0Qq+1felSW9gVSLLLcaot4yb3JtmB3InkCDE/oQGg0RcjAC71y9u4BmHiFpj/QDmRbJTqoWPIJrNJtF5roN1wXUWabpgOXFGGQcEUlILyAVxkLD1mtGVCiS9AOC90J5PRJc5pk6RqEE7x1VjhgBs5LBCnUmyNH1T+AEIaQPEHj0hHKkDJFEeE3AGG9QfddZXhBJL2CUN2xo40cS8OJAGfKGty/KEnsB+an2rIi0l0IqID7pyc0LxOpY9QKKTD5Ggwb2FGPZI2h0ph+pI6TgG9KZFvzupAR01hfrxi6gyLgXLWyw8+r0C43qA+XJBl2idKcccqMVCBFKg3xgbBTQm75SerkekTobwKhepHpA7UWoST9GPr6phiybbv0Gjfd1bUinX76nGJHnbQoDgXZy+aoeugS+Q++9es9IJTBJkiWaP5DoAn2BJfDcB7I7zLtmSOAkmVy1SXSAvkDapNAVeFcLXCRJKFE3Vnw/RMv4CIDsD8x7iwTuJsADiYhgsr8JKHIaWa8jwLcYKCtgupgkgUSTiw1AkqlYfQiATGPek8qgNN0UwMkUSaRyrBqAOGRQOQqBWOA1ysF5KdCT6IQNBuKQaQG6ArNKICGbA8+RSBS2KQLSXEWXswCIBb5jMYFJcomAjk0RUIJFaaS+e0BXoIwJhIEl8lxEgTo7FHqvsfWAbxoiZvVlMimDBsY8xXHKI0Cb9TTSvnhA7UZMvf+er1arC6NydwFXiwYnOsB4v+QCR1jgZ1p9mJDUDLO0ff8AFzhMNXJiDeSZjldbFzjGa8x+u1e2FtkfgzXAWerVQFwVD0B6iJkuIF5FtdpvH8CorJoujQJJLiIKNfQW3cC7c1yVKOOwadGC0XagyKNA0g08Rzl4TYrNA9t/2nPaDqzDtAYq0dBdOwrR+MqK1gwal+3NEUDRC/gcxygr+iXKFJQ81gJEeVEBaS/g+RMEPLc2NbMYH+YmVB8d+Epfe71MOQ9Tnx7gRSNQ10A6CCidYq/rhKBiewu/+gJpb4XspxM39aTQsw9S2Bw0BAPV6DOW+BIRzbrax4dlgWgCMnEr3Dbx2osb3KG93CWdaUHL/lrlJJb1anujHSDLvB4YAfPts35A27xn0YPAh1vq+pCw5w1xA368f9EHWIZGJmNALpkPdNrud8yZ+mkUWLdRfHRWxWKme0UpLCxfvS6KdFQLVJ4Q0HSlPmp8EwF6En86cVPsLTygjAJNIoYBE1NI3M77CfOAT8OsUCEQ4t8PU3J7a+M3BDqNmxM3AExe3NPGmMFAHUSNKHYSTuLb5dPp3Jy4McC///Fj5j4K5K4Tq/OEABhIRHETCxrc0mCg60Q4EK6uzj2TgsSPzo7U9eEM5m1wIQZCjODUZzdbzmhMoc1wtwuo15upzUOxxfts3Ac7QJyJLN/m1f4QHyqUE7HPb9G7Hw8zplegcJXqvx7iFnWAFNuU7R+cmz31nabDKubeCqtSbpdMTXH8JKIWdYFgUxSnhDacWneMohCJOi5zZFEPaA5KqxBtu70yZCjnMMo1KRVl2JC9YqcClQpDxgceJDJwATtV3+1tuZFxDjE8hYVEJrc37GSDik/78AzDBxYSGb/R7HT/7e8DD4YKqWjaQx0XMW6IwmsfyMx+/NEC1BPIgRcoZLBbjfOOYcpxjlY1O3xgaVQ80mIDjX6K13VNKD+Qhr2McwgVVUiLo3h8hL2aXcEJwXK2ND/pYjYiqxUh8+luTsjFhdEx281AyGo3lX7hRXWplBgCwai4TJHlZL2BQ5DFl3l6aX+vCCzP88l0CmVovYavAqcym2U6TWbmK7gOdHK+AUjtIS4CJosPcM6zmFzAaegc+rL11Zqk3yeLD2DFzcZUJGvq9TeSeg4ch7wo0N7DQcDplVGWJM8Sc9xzmQCayPVkAyd4m01Kvk1TM/HcVl5clVwHtgGJuftbA9fGVJfJbLEywHT3zQbKPNkYIEjbWGUpmU1WCHCPWjU0okBzP17bAkWMD1dgPLIAGy4LIPiNXKwk+C/dwPVq8nQ+k2S2WCCJHAcoJ11AIBqr2juOy/WFOTRfrhdwT8IcaM2mBpgk5sXUXM/gWprmYsqjvB4KyYHYtmr515zjeIn5r0Wh8WP8Dme/Bc3h9QLau3/m3vgRPNGsr02hycdMDRcJT2PkvJHXDDREmQ8WycGcsL7wKjz7AostNFhnmEiVj3NFovnQDqwOJoyBeiPhw7HlsxuIih8tvjTvZnLl4/oDncktEp486cLlgJNubvKjgBYJXz4XkreJc3FNvCaTEh8pjYJ7eDiQe0aDh9pyQ1Pet+ENIwQ2h4TVAUrNU4lmwO+8eMenNeIiwHZPAbSAlAPoikcs/VjAw2wSHsGEhxQ5b/5ITyB5pNEGJL8BkPN+wEeitfIw8JeL84DkdwX++MUAf/wL4+XW/j9pQS4AAAAASUVORK5CYII=" alt="Kush_Educonsult logo" width="56" height="56"><h2 id="ftName">Visualizing the Physics</h2></div>
+        <p id="ftAbout"></p>
+        <p>© <span id="ftYear">2026</span> Kush_Educonsult. Free for non-commercial use under the <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> licence.</p>
+        <p class="dl-only"><a class="btn" id="ftDownload" href="kush-physics-simulations.html" download>Download for offline use</a></p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <div class="ft-contact">
+          <div><span class="k">Email</span><span class="v" id="ctEmail">kush.educonsults@gmail.com</span><button type="button" class="btn small" data-copy="ctEmail" aria-label="Copy email address">Copy</button></div>
+          <div><span class="k">WhatsApp</span><span class="v" id="ctWa">+1806-414-0278</span><button type="button" class="btn small" data-copy="ctWa" aria-label="Copy WhatsApp number">Copy</button><a href="https://wa.me/18064140278" target="_blank" rel="noopener">Open chat</a></div>
+          <div><span class="k">Instagram</span><span class="v">@kush_educonsults</span><a href="https://instagram.com/kush_educonsults" target="_blank" rel="noopener">Open profile</a></div>
+        </div>
+        <p class="ft-msg" id="ctMsg" role="status"></p>
+      </div>
+      <div>
+        <h2>Send feedback</h2>
+        <div class="ft-picks">
+          <label>This is<select id="fbType"><option>A suggestion</option><option>Something not working</option><option>A question</option><option>Praise</option></select></label>
+          <label>I am<select id="fbWho"><option>A student</option><option>A teacher</option><option>Other</option></select></label>
+        </div>
+        <label>Your message<textarea id="fbText" placeholder="What happened, or what would make the simulation better?"></textarea></label>
+        <button type="button" class="btn primary" id="fbCopy">Copy feedback message</button>
+        <p class="ft-msg" id="fbMsg" role="status"></p>
+        <textarea id="fbOut" hidden aria-label="Feedback message"></textarea>
+        <p>The message is copied, then you paste it into WhatsApp or an email. It includes the simulation you are on, not your name.</p>
+      </div>
+    </div>
   </footer>
 </div>
 
 <script>
 "use strict";
 /* ---- SITE SETTINGS: edit these two lines when you publish an update ---- */
-const APP_VERSION='Version 0.7 · prototype · December 2026';
+const APP_VERSION='Version 0.8 · prototype · December 2026';
 const FEEDBACK_URL='https://forms.gle/9TLxRvC43iRU1DPz7';   // paste a Microsoft Forms / Qualtrics link here; the feedback button stays hidden while this is empty
 /* ------------------------------------------------------------------------ */
 const D2R=Math.PI/180, TAU=2*Math.PI;
@@ -2529,6 +2576,9 @@ const courseStart=c=>{const l=store.get('vpb-last-'+c,null);return inView(l)&&by
 function setFocus(c){FOCUS=c;$('#courseI').hidden=c==='II';$('#courseII').hidden=c==='I';
   const name=c?'Physics '+c:'Physics I and II';
   $('#tagline').textContent='Simulate and see the physics of '+name+', and the physics inside everyday technology.';
+  $('#ftName').textContent=c?name+' Simulations':'Visualizing the Physics';
+  $('#ftAbout').textContent='Interactive simulations for '+({I:'Physics I: motion, forces, energy, rotation, fluids, heat and waves',II:'Physics II: electricity, magnetism, circuits, optics and special relativity'}[c]||'Physics I and Physics II, from motion to special relativity')+'. Change the settings, record data and plot graphs. Download a copy to use it without internet.';
+  $('#ftDownload').href='kush-physics-'+(c?c.length+'-':'')+'simulations.html';
   document.title=c?name+' · Visualizing the Physics':'Visualizing the Physics';}
 function renderNav(){const course=lab.course;document.querySelectorAll('.course button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.course===course));
   $('#labNav').innerHTML=unitsFor(course).map(([u,ids])=>`<div class="navgroup"><span class="kicker">${u}</span><div class="chips">${ids.filter(id=>byId[id]).map(id=>{const l=byId[id];return `<button type="button" class="chip" data-lab="${l.id}" aria-current="${l.id===lab.id}">${l.title}<small>${l.topic}</small></button>`;}).join('')}</div></div>`).join('');
@@ -2644,10 +2694,20 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;gt+=dt;readC
 readColors();
 $('#appVer').textContent=APP_VERSION;
 if(FEEDBACK_URL){const fb=$('#fbLink');fb.href=FEEDBACK_URL;fb.hidden=false;}
+/* ---------- footer: contact, download, feedback ---------- */
+if(!/^https?:$/.test(location.protocol))document.querySelectorAll('.dl-only').forEach(e=>e.hidden=true);   // already a downloaded copy
+$('#ftYear').textContent=Math.max(2026,new Date().getFullYear());
+function copyOr(text,ok,blocked){try{navigator.clipboard.writeText(text).then(ok,blocked);}catch(e){blocked();}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.copy);
+  copyOr(el.textContent,()=>{$('#ctMsg').textContent='Copied '+el.textContent;},()=>{getSelection().selectAllChildren(el);$('#ctMsg').textContent='Copying is blocked here. The text is selected; copy it yourself.';});});
+$('#fbCopy').onclick=()=>{const text=$('#fbText').value.trim(),out=$('#fbOut');if(!text){$('#fbMsg').textContent='Write your message first.';return;}
+  const m=['KUSH PHYSICS SIMULATIONS FEEDBACK','Type: '+$('#fbType').value,'From: '+$('#fbWho').value,'Simulation: '+$('#labTopic').textContent+' · '+lab.title,APP_VERSION,'Date: '+new Date().toLocaleString(),'',text].join('\n');
+  copyOr(m,()=>{out.hidden=true;$('#fbMsg').textContent='Copied. Paste it into WhatsApp (+1806-414-0278) or an email to kush.educonsults@gmail.com.';},
+    ()=>{out.hidden=false;out.value=m;out.focus();out.select();$('#fbMsg').textContent='Copying is blocked here. The message is selected below; copy it, then send it by WhatsApp or email.';});};
 /* links ending in #physics-1 or #physics-2 open that course alone; #real-world opens the everyday labs */
 const HASH_COURSE={'physics-1':'I','physics-2':'II','real-world':'R'};
 function openFromLink(){const h=location.hash.slice(1),c=HASH_COURSE[h],q=new URLSearchParams(location.search).get('course');
-  setFocus(c==='I'||c==='II'?c:({1:'I',2:'II'})[q]||null);
+  setFocus(c==='I'||c==='II'?c:({1:'I',2:'II'})[q||document.documentElement.dataset.course]||null);
   const last=store.get('vpb-last','');
   selectLab(c?courseStart(c):inView(h)?h:FOCUS?courseStart(FOCUS):inView(last)?last:'projectile');}
 addEventListener('hashchange',openFromLink);

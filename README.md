@@ -7,6 +7,7 @@ Each lab has a live simulation, adjustable parameters, a data table, graphing wi
 - `src/physics-bench.html`: the master copy. Make every change here.
 - `build.ps1`: turns the master copy into `index.html`.
 - `index.html`: the page GitHub Pages serves. Never edit it by hand; rebuild it.
+- `kush-physics-*.html`: the offline copies behind the download button. `build.ps1` makes these too.
 
 The site is a single self-contained page. It needs no server code, database or login.
 It loads fonts from Google Fonts; without them it falls back to system fonts.
